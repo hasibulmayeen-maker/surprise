@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Invitation ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd6e8 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            min-height: 300px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .card.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 1.6rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .poetry {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #b02a37;
+            white-space: pre-line;
+        }
+
+        .btn {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.2);
+        }
+
+        .btn:hover {
+            background-color: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #cccccc;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        #no-btn {
+            position: absolute;
+            background-color: #6c757d;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.2);
+            transition: 0.1s ease;
+        }
+
+        /* Radio Options styling */
+        .options-container {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .option-label {
+            display: block;
+            background: #fff0f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + .option-label {
+            border-color: #d63384;
+            background: #ffe3ed;
+            color: #d63384;
+        }
+
+        /* Date input styling */
+        input[type="date"] {
+            padding: 12px;
+            border: 2px solid #ffd6e8;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            width: 80%;
+            margin-bottom: 20px;
+            font-family: inherit;
+        }
+
+        input[type="date"]:focus {
+            border-color: #d63384;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page 1 -->
+    <div class="card active" id="page-1">
+        <h2 class="poetry">"Yeh sirf mere dil me behti jheel ki hone wali malekin ke liye"</h2>
+        <button class="btn" onclick="nextPage(2)">Next →</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="card" id="page-2">
+        <h2>Aap aapke wakt ke kuch hisse humme udhar denge?</h2>
+        <div class="btn-container">
+            <button class="btn" id="yes-btn" onclick="nextPage(3)">Yes</button>
+            <button class="btn" id="no-btn">No</button>
+        </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="card" id="page-3">
+        <h2>Kripa kare inmese ek mehfil chunke:</h2>
+        <div class="options-container">
+            <input type="radio" id="opt1" name="location" value="Diabari" onchange="enableLocationNext()">
+            <label for="opt1" class="option-label">📍 Diabari</label>
+
+            <input type="radio" id="opt2" name="location" value="Botanical Garden" onchange="enableLocationNext()">
+            <label for="opt2" class="option-label">📍 Botanical Garden</label>
+
+            <input type="radio" id="opt3" name="location" value="Nirjhor" onchange="enableLocationNext()">
+            <label for="opt3" class="option-label">📍 Nirjhor</label>
+        </div>
+        <button class="btn" id="loc-next-btn" onclick="nextPage(4)" disabled>Next →</button>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="card" id="page-4">
+        <h2 style="font-size: 1.2rem; font-style: italic;">
+            "Taqdeer ne kal ka din kisi kaam mein uljha diya,<br>
+            Aap se milne ki khwahish ko thoda aur badha diya...<br><br>
+            Maazirat chahta hoon, kya hum inmese kisi din mil sakte hain?"
+        </h2>
+        <input type="date" id="date-picker" onchange="enableSubmit()">
+        <button class="btn" id="submit-btn" onclick="nextPage(5)" disabled>Submit</button>
+    </div>
+
+    <!-- Page 5 (Final) -->
+    <div class="card" id="page-5">
+        <h2 class="poetry" style="font-size: 2rem;">✨ Success! ✨</h2>
+        <h2>Enjoy your date with this not so cute not so lil boy. 😉🌸</h2>
+    </div>
+
+    <script>
+        // Function to handle switching pages
+        function nextPage(pageNumber) {
+            // Hide all cards
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.remove('active');
+            });
+            // Show the target card
+            document.getElementById(`page-${pageNumber}`).classList.add('active');
+        }
+
+        // Enable next button on Page 3 when a location is selected
+        function enableLocationNext() {
+            document.getElementById('loc-next-btn').disabled = false;
+        }
+
+        // Enable submit button on Page 4 when a date is picked
+        function enableSubmit() {
+            document.getElementById('submit-btn').disabled = false;
+        }
+
+        // --- The Running No Button Logic ---
+        const noBtn = document.getElementById('no-btn');
+        const container = document.querySelector('#page-2 .btn-container');
+
+        // Function to move the button inside the container boundaries
+        function moveNoButton() {
+            // Get container dimensions
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate max available movement range within the container boundaries
+            const maxW = containerRect.width - btnRect.width - 20;
+            const maxH = 150; // Allow it to jump vertically a bit for fun
+
+            // Generate random coordinates
+            const randomX = Math.floor(Math.random() * maxW) - (maxW / 2);
+            const randomY = Math.floor(Math.random() * maxH) - (maxH / 2);
+
+            // Apply styles
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+
+        // Triggers for both Desktop (mouseover) and Mobile (touchstart)
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents accidental clicking on mobile
+            moveNoButton();
+        });
+    </script>
+</body>
+</html>
